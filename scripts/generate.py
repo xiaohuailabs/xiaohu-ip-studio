@@ -129,12 +129,17 @@ def _download(url, timeout=120) -> bytes:
 def _extract_task_id(submit_json: dict):
     if not isinstance(submit_json, dict):
         return None
+    # If response already has image data, it's sync - don't treat as async task
     data = submit_json.get("data")
-    if isinstance(data, list) and data and isinstance(data[0], dict):
+    if isinstance(data, list) and data:
+        if any(isinstance(d, dict) and (d.get("url") or d.get("b64_json")) for d in data):
+            return None  # sync response with image data
         tid = data[0].get("task_id") or data[0].get("id")
         if isinstance(tid, str) and tid:
             return tid
     if isinstance(data, dict):
+        if data.get("url") or data.get("b64_json"):
+            return None  # sync response with image data
         tid = data.get("task_id") or data.get("id")
         if isinstance(tid, str) and tid:
             return tid
@@ -255,7 +260,8 @@ def _save_sync(resp: dict, out: str) -> str:
 
 def run_apimart(base_url, model, api_key, body, aspect, image_size, refs, out, timeout, task_retries):
     headers = {"Authorization": f"Bearer {api_key}", "Accept": "application/json", "User-Agent": "curl/8.4.0"}
-    payload = {"model": model, "prompt": body, "n": 1, "size": aspect}
+    size = aspect if "x" in aspect else aspect_to_size(aspect)
+    payload = {"model": model, "prompt": body, "n": 1, "size": size}
     if image_size:
         payload["resolution"] = image_size.lower()
     if refs:
