@@ -5,7 +5,7 @@
 ## 通用约定(所有皮肤共享)
 
 - 画幅:比例按内容逐张判断、移动端偏竖(见 SKILL.md「2.5 定比例」+ prompt-template 方向词联动表)。皮肤与比例正交,任何皮肤都能出 16:9/9:16/4:3/3:4/1:1
-- 招牌:**红框圆眼镜 + "小互"名牌**任何皮肤都在
+- 招牌:**红框圆眼镜 + 「小胡柚」竖向名牌**任何皮肤都在
 - **⛔ 表情随内容情绪变化**(核心,见角色包 character.md 映射表)
 - 中文气泡/便签标注,最多 5-8 处,短
 - 一张图只讲一个核心动作/结构/隐喻
@@ -19,7 +19,7 @@
 3. **景深**:背景清晰无虚化(no depth-of-field blur)。⛔ 不要电影级背景虚化
 4. **精致度**:盲盒手办 icon 感(blind-box toy finish)。⛔ 不要电影级厚涂写实
 5. **色调**:暖橙红为主(warm orange-red)
-6. **角色**:小互锁定(见 characters/xiaohu/character.md)
+6. **角色**:小胡柚锁定(见 characters/xiaohuyou/character.md)
 
 判据:任意两张并排,背景/光影/精致度看不出区别 = 统一。一张飘了(场景/景深/电影光)就重生。具体注入靠 prompt-template 的「视觉契约句」。
 
@@ -31,7 +31,7 @@
 3D rendered Pixar / blind-box designer-toy style, chibi proportions, big round expressive eyes, soft volumetric lighting, detailed texture (knit sweater, denim), warm palette orange-red dominant. NOT flat, NOT line art.
 ```
 - 适合:产品发布、封面级吸睛、强 IP 感
-- 锚点:传 examples 齐刘海 3D 图作 --reference
+- 锚点:传 characters/xiaohuyou/refs/xiaohuyou-ip-正面挥手.png 作 --reference
 
 ## 皮肤 B:黑白线稿(轻、反 PPT)
 
@@ -94,10 +94,10 @@ Mixed-media infographic on clean bright white textured paper with generous negat
 - 对比 / vs → 分屏对比
 - 中心主题 + 多个特征(默认)→ 中心辐射(hub & spoke)
 
-**小互怎么融**:
-- 默认:小互以**黑墨手绘草图**形态出现(属于草图层),当讲解员 / 指路人;红框眼镜仍红色点睛;关键概念才用 3D 写实物体当焦点
-- 图表本身够强时,可纯信息图不放小互
-- ⛔ 小互**不做 3D 写实**(会跟草图层打架),他永远在草图层。锚点传齐刘海图,但 prompt 写「render 小互 as a flat black ink doodle, NOT 3D」
+**小胡柚怎么融**:
+- 默认:小胡柚以**黑墨手绘草图**形态出现(属于草图层),当讲解员 / 指路人;红框眼镜仍红色点睛;关键概念才用 3D 写实物体当焦点
+- 图表本身够强时,可纯信息图不放小胡柚
+- ⛔ 小胡柚**不做 3D 写实**(会跟草图层打架),他永远在草图层。锚点传正面挥手图,但 prompt 写「render 小胡柚 as a flat black ink doodle, NOT 3D」
 
 **最适合**:轨道二·解释图(产品对比 / 流程 / 概念拆解),要强视觉冲击的信息图。⛔ 不适合轨道一情绪锚点图(那是角色演情绪,本皮肤是信息图风)。
 
@@ -119,7 +119,7 @@ ultra-minimalist line illustration, drawn with the FEWEST possible strokes — l
 ## 皮肤 I:Notion 小蓝人(蓝调简洁,SaaS 讲解感)⚠️ 自带轻契约
 
 ```
-Clean simple Notion "blue people" illustration: minimal friendly figures in a MONOCHROME BLUE / indigo palette — medium blue ink outlines with flat soft-blue and pale-blue fills, on a clean off-white / very light background. Friendly, simple, a little geometric but warm; LOTS of empty white space; totally FLAT (NO gradient, NO shading, NO grain, NO 3D). The clean SaaS-explainer Notion look. The ONLY non-blue accent is the character's signature (e.g. 小互 红框眼镜); everything else stays in the blue family.
+Clean simple Notion "blue people" illustration: minimal friendly figures in a MONOCHROME BLUE / indigo palette — medium blue ink outlines with flat soft-blue and pale-blue fills, on a clean off-white / very light background. Friendly, simple, a little geometric but warm; LOTS of empty white space; totally FLAT (NO gradient, NO shading, NO grain, NO 3D). The clean SaaS-explainer Notion look. The ONLY non-blue accent is the character's signature (e.g. 小胡柚 红框眼镜); everything else stays in the blue family.
 ```
 - 适合:产品 / 效率 / 工具 / 讲解类,干净 SaaS 调
 - **自带轻契约**:蓝单色 + 白底 + 全平涂,不走默认暖橙红 / 盲盒
@@ -130,7 +130,7 @@ Clean simple Notion "blue people" illustration: minimal friendly figures in a MO
 ## 皮肤 J:Notion 文学线稿(Roman Muradov 风,松弛书卷)⚠️ 自带轻契约
 
 ```
-Loose literary PEN-AND-INK illustration in the early-Notion / Roman Muradov style: expressive, slightly-imperfect black ink linework with a confident artful wobble, light cross-hatching for shading, on a warm off-white / cream paper background. Whimsical, calm, bookish, a touch surreal. Mostly black ink on cream; at most ONE tiny accent (小互 红框眼镜). NOT clean vector, NOT a simple doodle, NOT 3D — an artist's loose ink drawing. Generous white space.
+Loose literary PEN-AND-INK illustration in the early-Notion / Roman Muradov style: expressive, slightly-imperfect black ink linework with a confident artful wobble, light cross-hatching for shading, on a warm off-white / cream paper background. Whimsical, calm, bookish, a touch surreal. Mostly black ink on cream; at most ONE tiny accent (小胡柚 红框眼镜). NOT clean vector, NOT a simple doodle, NOT 3D — an artist's loose ink drawing. Generous white space.
 ```
 - 适合:深度 / 观点 / 思考类,书卷气、有灵魂
 - **跟皮肤 B 黑白线稿的区别(别混)**:B 是干净简笔"餐巾纸涂鸦";J 是松弛艺术排线的**画家手笔**(有交叉排线、有不规整笔触)。要简笔选 B,要文学手绘选 J

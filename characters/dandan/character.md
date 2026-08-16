@@ -1,6 +1,6 @@
 # 角色包:淡淡(Dàndàn)
 
-> 小互宇宙 IP 库成员 · 热点情绪角色(2026-06-13)。格式样板见 `characters/xiaohu/character.md`。
+> 小胡柚宇宙 IP 库成员 · 热点情绪角色(2026-06-13)。格式样板见 `characters/xiaohuyou/character.md`。
 
 ## 角色包元信息
 

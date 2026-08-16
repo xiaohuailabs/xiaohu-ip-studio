@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# 小互 IP Studio · 一键安装 / 自检
+# 小胡柚 IP Studio · 一键安装 / 自检
 # 用法:在仓库目录里跑 `bash install.sh`
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "▶ 小互 IP Studio 安装"
+echo "▶ 小胡柚 IP Studio 安装"
 echo
 
 # 1. 检查 python3(唯一依赖,纯标准库)

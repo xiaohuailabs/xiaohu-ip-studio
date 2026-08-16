@@ -1,6 +1,6 @@
 # 角色包:续命(Xùmìng / Coffee)
 
-> 小互宇宙 IP 库成员 · 简单符号角色(2026-06-13)。格式样板见 `characters/xiaohu/character.md`。
+> 小胡柚宇宙 IP 库成员 · 简单符号角色(2026-06-13)。格式样板见 `characters/xiaohuyou/character.md`。
 
 ## 角色包元信息
 

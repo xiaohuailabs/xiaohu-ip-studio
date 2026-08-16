@@ -110,16 +110,26 @@ def cmd_doctor():
     n = len(all_dirs)
     print(f"[{'OK' if n > 0 else '!!'}] 角色库: {n} 个角色(手绘线稿 {len(char_dirs)} + 谐音梗 meme {len(food_dirs)})")
     if all_dirs:
-        missing = [
+        missing_any = [
             d.name
             for d in sorted(all_dirs, key=lambda d: d.name)
             if not ((d / "refs").exists() and list((d / "refs").glob("*.png")))
         ]
-        if missing:
-            print(f"[!!] 锚点图缺失 ({len(missing)}): {', '.join(missing)}")
+        missing_std = [
+            d.name
+            for d in sorted(all_dirs, key=lambda d: d.name)
+            if not (d / "refs" / f"{d.name}-锚点.png").exists()
+        ]
+        if missing_any:
+            print(f"[!!] 锚点图缺失 ({len(missing_any)}): {', '.join(missing_any)}")
             ok = False
         else:
             print(f"[OK] 锚点图: {n} 个角色全部齐全")
+        if missing_std:
+            print(f"[!!] 标准文件名缺失 refs/<名>-锚点.png ({len(missing_std)}): {', '.join(missing_std)}")
+            ok = False
+        else:
+            print(f"[OK] 标准锚点名: 每个角色都有 <名>-锚点.png")
     gen = SKILL_DIR / "scripts" / "generate.py"
     print(f"[{'OK' if gen.exists() else '!!'}] 生图脚本: {'在' if gen.exists() else '缺'}")
     print("=== " + ("✅ 就绪,可以配图了" if ok else "❌ 有问题,见上") + " ===")
