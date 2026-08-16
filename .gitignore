@@ -1,5 +1,14 @@
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .DS_Store
 # 用户本地配置/密钥永不入库(实际 key 在 ~/.config/,这里只防误放)
 config.yaml
@@ -7,3 +16,6 @@ config.json
 # 临时产物
 /tmp/
 *.tmp
+.lovart-tmp/
+out/
+*.png.bak

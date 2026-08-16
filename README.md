@@ -102,6 +102,19 @@
 
 > 同一套画风、同一个世界,三种形态——这就是「三轨分流」:情绪图负责共鸣、解释图负责讲懂、四格负责讲故事。
 
+## 开发这个仓库
+
+本 fork 按代码仓库开发：改 `src/`、跑测试、向 `origin` 提交 / 拉取。完整流程见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+
+```bash
+cd ~/Projects/huyou-ip-studio
+make doctor
+make test
+git pull --ff-only
+```
+
+本地 skill 目录是指向这份代码的符号链接，改完立刻对 Grok / Claude 生效。
+
 ## 装
 
 任何认 `SKILL.md`(Agent Skills 格式)的 agent 都能用(Claude Code / Codex / 小龙虾 / Hermes 等)。依赖只有 `python3`(纯标准库,零第三方包)。

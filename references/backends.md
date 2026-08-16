@@ -43,3 +43,17 @@ aspect_ratio: "4:3"
 - `aspect_ratio` 自动映射到合法尺寸档:横 `1536x1024` / 竖 `1024x1536` / 方 `1024x1024`。
 - 失败最多重试 2 次,不在挂掉的 API 上死磕。
 - 单文件、纯标准库、零第三方依赖。若你的网关是 task 异步模式或字段不同,直接改 `generate.py` 适配即可(代码很短)。
+
+## 本机 Lovart 后端
+
+本机 `~/.config/xiaohu-ip-studio/config.yaml` 可把 `backend` 设为 `lovart`,走已安装的 Lovart Agent OpenAPI(`agent_skill.py`),用 AK/SK 而不是 OpenAI `api_key`。
+
+| 字段 | 说明 |
+|---|---|
+| `backend` | `lovart` |
+| `lovart_base_url` | 默认 `https://lgw.lovart.ai` |
+| `access_key` / `secret_key` | Lovart AK/SK |
+| `lovart_script` | `agent_skill.py` 绝对路径 |
+| `model` | Lovart IMAGE 工具名,如 `generate_image_gpt_image_2_high` |
+
+`--reference` 会先 upload 再当 attachment 锁角色。每张图新开 thread,避免上一张构图串戏。
