@@ -1,6 +1,6 @@
 # 生图后端
 
-本技能只走**仓库内 vendored 的 Lovart 客户端**(`src/huyou_ip_studio/lovart/`)——不直连 OpenAI,不调用本机 `~/.claude/skills/lovart-skill`。**不内置任何密钥,你填自己的 Lovart Access Key / Secret Key。**
+本技能只走**skill 内的 Lovart 客户端**(`scripts/lovart/`)——不直连 OpenAI,不调用本机另装的 `lovart-skill`。**不内置任何密钥,你填自己的 Lovart Access Key / Secret Key。**
 
 ## 一次性配置
 
@@ -40,7 +40,7 @@ aspect_ratio: "4:3"
 
 ## 说明
 
-- 生图只 import 仓库内的 `huyou_ip_studio.lovart.AgentSkill`。客户端源码在 `src/huyou_ip_studio/lovart/agent_skill.py`。
+- 生图只 import 本 skill 的 `scripts/lovart.AgentSkill`。客户端源码在 `scripts/lovart/agent_skill.py`。
 - `--reference` 支持多张,先 upload 再作为 attachment 锁角色。
 - 每张图新开 thread,避免上一张构图串戏。
 - 失败最多重试 2 次。

@@ -16,14 +16,14 @@ version: 0.1.0
 
 ## 装好先配置生图(必须一次)
 
-自带生图脚本 `scripts/generate.py`,只走**仓库内的 Lovart 客户端**(`src/huyou_ip_studio/lovart/`)。**需要你填自己的图像 API key**(Lovart Access Key / Secret Key,不内置任何密钥,不直连 OpenAI,不依赖本机 skill 目录):
+自带生图脚本 `scripts/generate.py`,只走**本 skill 内的 Lovart 客户端**(`scripts/lovart/`)。**需要你填自己的图像 API key**(Lovart Access Key / Secret Key,不内置任何密钥,不直连 OpenAI,不依赖本机另装 skill):
 
 ```bash
 python3 scripts/illo.py init     # 引导填图像 API key,写入 ~/.config/xiaohu-ip-studio/config.yaml(mode 600,不回显)
 python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库是否就绪
 ```
 
-默认 Lovart 工具 **generate_image_gpt_image_2_high**;客户端已 vendored 进本仓库。配置见 `references/backends.md`。没配置直接生图会报错提示。`init` / `doctor` 绝不打印已填密钥。
+默认 Lovart 工具 **generate_image_gpt_image_2_high**;客户端已放在 `scripts/lovart/`。配置见 `references/backends.md`。没配置直接生图会报错提示。`init` / `doctor` 绝不打印已填密钥。
 
 ## 角色库(characters/)
 
@@ -132,7 +132,7 @@ shot list 出来后、配图前,**必须停下来让用户拍定两件事**(选�
 **展示模式(选完角色自动定,不另问)**:**符号角色**(阿冲 / 团团 / 棱角等 18 个)→ 默认**模式 B 极简场景**(人极小物极大 + 留白 / 真实物件);**小互** → 默认**模式 A 角色戏**(占 C 位演表情)。塞错模式会让符号角色变表情包。完整定义 + 路由 + B 模式 prompt 骨架见 `references/display-modes.md`。
 
 ### 3. 单张生成
-> 默认走仓库内 **Lovart 客户端**(工具名 `generate_image_gpt_image_2_high`,中文标注准、会自己规划版面)。**用它的正确姿势 + 文字渲染铁律见 `prompt-template.md`**:版面用语义描述别抠像素坐标、中文标注放心让它写;功夫全压到"内容对不对"(步骤 1 枚举表 + deep-reading Q4)。渲染器越强,内容把关越重要——好看但机制画错的图比丑图更骗人。
+> 默认走本 skill 内的 **Lovart 客户端**(工具名 `generate_image_gpt_image_2_high`,中文标注准、会自己规划版面)。**用它的正确姿势 + 文字渲染铁律见 `prompt-template.md`**:版面用语义描述别抠像素坐标、中文标注放心让它写;功夫全压到"内容对不对"(步骤 1 枚举表 + deep-reading Q4)。渲染器越强,内容把关越重要——好看但机制画错的图比丑图更骗人。
 
 **基准图先行(定调,防风格漂移)**:正式批量前先只生 **1 张基准图**(信息图或主角色图),确认背景 / 光影 / 精致度符合**视觉契约**(一篇内六维统一,定义见 `style-dna.md`)再批量;不对先调 prompt 别批量。一篇内所有图同一皮肤 + 同一视觉契约(每张 prompt 粘 prompt-template 的视觉契约句)。
 

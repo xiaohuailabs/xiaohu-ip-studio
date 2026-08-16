@@ -102,19 +102,6 @@
 
 > 同一套画风、同一个世界,三种形态——这就是「三轨分流」:情绪图负责共鸣、解释图负责讲懂、四格负责讲故事。
 
-## 开发这个仓库
-
-本 fork 按代码仓库开发：改 `src/`、跑测试、向 `origin` 提交 / 拉取。完整流程见 [DEVELOPMENT.md](DEVELOPMENT.md)。
-
-```bash
-cd ~/Projects/huyou-ip-studio
-make doctor
-make test
-git pull --ff-only
-```
-
-本地 skill 目录是指向这份代码的符号链接，改完立刻对 Grok / Claude 生效。
-
 ## 装
 
 任何认 `SKILL.md`(Agent Skills 格式)的 agent 都能用(Claude Code / Codex / 小龙虾 / Hermes 等)。依赖只有 `python3`(纯标准库,零第三方包)。
@@ -136,7 +123,7 @@ python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库齐没�
 
 ## 配置生图(一次)
 
-工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。客户端在仓库 `src/huyou_ip_studio/lovart/`,不直连 OpenAI,也不调用本机 skill 目录。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
+工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。客户端在本 skill 的 `scripts/lovart/`,不直连 OpenAI,也不依赖本机另装 skill。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
 
 没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到网页版手动生。
 

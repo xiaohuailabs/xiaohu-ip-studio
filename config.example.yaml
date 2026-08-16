@@ -1,6 +1,6 @@
 # xiaohu-ip-studio 生图配置示例
 # 用法:复制为 ~/.config/xiaohu-ip-studio/config.yaml,或跑 `python3 scripts/illo.py init`
-# 客户端在仓库 src/huyou_ip_studio/lovart/。不要把真实密钥写进仓库。
+# 客户端在本 skill 的 scripts/lovart/。不要把真实密钥写进仓库。
 
 backend: "lovart"
 lovart_base_url: "https://lgw.lovart.ai"
