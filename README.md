@@ -128,17 +128,17 @@ git pull --ff-only
 ```bash
 git clone https://github.com/xiaohuailabs/xiaohu-ip-studio ~/.claude/skills/xiaohu-ip-studio
 cd ~/.claude/skills/xiaohu-ip-studio
-python3 scripts/illo.py init     # 填你自己的图像 API key
-python3 scripts/illo.py doctor   # 自检:key / 依赖 / 角色库齐没齐
+python3 scripts/illo.py init     # 引导填图像 API key(Lovart AK/SK,不回显)
+python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库齐没齐
 ```
 
 或一键 `bash install.sh`。Codex / 小龙虾 / Hermes 用户把整个 `xiaohu-ip-studio` 文件夹丢进各家技能目录即可。
 
 ## 配置生图(一次)
 
-工具**不内置任何密钥,填你自己的**。支持任何 OpenAI 兼容的图像端点,默认用 GPT-image-2(中文字符渲染 ~99% 准)。详见 [references/backends.md](references/backends.md)。
+工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。只走本机 Lovart,不直连 OpenAI。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
 
-没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到 ChatGPT / Gemini 网页版手动生。
+没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到网页版手动生。
 
 ## 用
 

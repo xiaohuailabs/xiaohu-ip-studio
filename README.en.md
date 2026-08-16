@@ -99,17 +99,17 @@ Any agent that understands `SKILL.md` (Agent Skills format) can use it — Claud
 ```bash
 git clone https://github.com/xiaohuailabs/xiaohu-ip-studio ~/.claude/skills/xiaohu-ip-studio
 cd ~/.claude/skills/xiaohu-ip-studio
-python3 scripts/illo.py init     # set your own image API key
-python3 scripts/illo.py doctor   # self-check: key / deps / character library
+python3 scripts/illo.py init     # set your Lovart image API key (hidden input)
+python3 scripts/illo.py doctor   # self-check: key / Lovart script / character library
 ```
 
 Or one-shot `bash install.sh`. Codex / other agents: just drop the whole `xiaohu-ip-studio` folder into the agent's skills directory.
 
 ## Configure image generation (once)
 
-The tool **bundles no key — you bring your own**. It works with any OpenAI-compatible image endpoint and defaults to GPT-image-2 (~99% accurate at rendering Chinese characters). See [references/backends.md](references/backends.md).
+The tool **bundles no key — you bring your own Lovart Access Key / Secret Key**. Image generation goes through local Lovart only; it does not call OpenAI. `init` never echoes secrets. See [references/backends.md](references/backends.md).
 
-No API, or don't want to pay? Run it in prompt-only mode: it lists the full prompt for every image so you can paste them into the ChatGPT / Gemini web UI and generate by hand.
+No API, or don't want to pay? Run it in prompt-only mode: it lists the full prompt for every image so you can paste them into a web UI and generate by hand.
 
 ## Use
 

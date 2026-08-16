@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""xiaohu-ip-studio CLI:init(填 key) / doctor(自检)。纯标准库。"""
+"""xiaohu-ip-studio CLI: init(填 Lovart 图像 API key) / doctor(自检)。"""
 from __future__ import annotations
-import getpass, os, pathlib, sys
 
-CONFIG_DIR = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", str(pathlib.Path.home() / ".config"))) / "xiaohu-ip-studio"
-CONFIG_PATH = CONFIG_DIR / "config.yaml"
+import getpass
+import pathlib
+import sys
+
+from huyou_ip_studio.config import (
+    CONFIG_PATH,
+    DEFAULT_LOVART_BASE,
+    DEFAULT_MODEL,
+    find_lovart_script,
+    has_lovart_keys,
+    load_raw_config,
+    write_config,
+)
 
 
 def find_skill_dir() -> pathlib.Path:
@@ -20,64 +30,78 @@ def find_skill_dir() -> pathlib.Path:
 SKILL_DIR = find_skill_dir()
 
 
+def _prompt_secret(label: str, already_saved: bool) -> str:
+    hint = " [已保存, 回车保留]" if already_saved else ""
+    return getpass.getpass(f"{label}{hint}: ").strip()
+
+
 def cmd_init():
     print("=== xiaohu-ip-studio 配置生图 ===")
-    print(f"配置将写到: {CONFIG_PATH}\n支持任何 OpenAI 兼容图像端点;key 只存本地、永不上传。\n")
-    base = input("图像 API base_url [https://api.openai.com/v1]: ").strip() or "https://api.openai.com/v1"
-    model = input("图像模型 model [gpt-image-2]: ").strip() or "gpt-image-2"
-    key = getpass.getpass("API key (输入时不回显): ").strip()
-    if not key:
-        print("[中止] 没输入 key。"); sys.exit(2)
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    CONFIG_PATH.write_text(
-        f'base_url: "{base}"\nmodel: "{model}"\napi_key: "{key}"\nimage_size: "1024"\n',
-        encoding="utf-8",
+    print(f"配置将写到: {CONFIG_PATH}")
+    print("后端固定为本机 Lovart。密钥只存本地、永不入库、输入不回显。\n")
+
+    existing = load_raw_config()
+    if has_lovart_keys(existing):
+        print("检测到已有 Lovart 配置（密钥已隐藏，不会打印）。回车保留原值，输入则覆盖。\n")
+
+    ak = _prompt_secret("Lovart Access Key", has_lovart_keys(existing))
+    sk = _prompt_secret("Lovart Secret Key", has_lovart_keys(existing))
+    if not ak:
+        ak = existing.get("access_key", "")
+    if not sk:
+        sk = existing.get("secret_key", "")
+    if not has_lovart_keys({"access_key": ak, "secret_key": sk}):
+        print("[中止] 没填齐 Access Key / Secret Key。")
+        sys.exit(2)
+
+    default_model = existing.get("model") or DEFAULT_MODEL
+    model = input(f"Lovart 图像模型 [{default_model}]: ").strip() or default_model
+    default_base = existing.get("lovart_base_url") or DEFAULT_LOVART_BASE
+    base = input(f"Lovart base_url [{default_base}]: ").strip() or default_base
+
+    found = find_lovart_script(existing.get("lovart_script", ""))
+    script = str(found) if found else (existing.get("lovart_script") or "")
+    if not script:
+        typed = input("lovart agent_skill.py 路径(可回车稍后自动找): ").strip()
+        script = typed
+
+    write_config(
+        {
+            "lovart_base_url": base,
+            "access_key": ak,
+            "secret_key": sk,
+            "lovart_script": script,
+            "model": model,
+            "image_size": existing.get("image_size") or "1024",
+            "timeout_s": existing.get("timeout_s") or "240",
+        }
     )
-    os.chmod(CONFIG_PATH, 0o600)
-    print(f"\n✅ 已写入 {CONFIG_PATH} (mode 600)\n  自检: python3 scripts/illo.py doctor")
+    print(f"\n✅ 已写入 {CONFIG_PATH} (mode 600, 密钥不回显)")
+    print("  自检: python3 scripts/illo.py doctor")
 
 
 def cmd_doctor():
     ok = True
     print("=== doctor 自检 ===")
     print(f"[*] python: {sys.version.split()[0]}")
-    if CONFIG_PATH.exists():
-        txt = CONFIG_PATH.read_text(encoding="utf-8")
-        be = None
-        for line in txt.splitlines():
-            ls = line.strip()
-            if ls.startswith("backend:"):
-                be = ls.split(":", 1)[1].split("#")[0].strip().strip('"').strip("'")
-            elif ls.startswith("base_url:") and not be:
-                bu = ls.split(":", 1)[1].split("#")[0].strip()
-                be = "apimart-task" if "apimart" in bu else "openai-sync"
-        if be == "lovart":
-            has_key = ("access_key:" in txt) and ("secret_key:" in txt)
-            print(f"[{'OK' if has_key else '!!'}] config: {CONFIG_PATH} {'(lovart AK/SK 已填)' if has_key else '(lovart 缺 AK/SK)'}")
-        else:
-            has_key = ("api_key" in txt) and ('api_key: "<' not in txt) and ('api_key: ""' not in txt)
-            print(f"[{'OK' if has_key else '!!'}] config: {CONFIG_PATH} {'(key 已填)' if has_key else '(缺 key → 跑 init)'}")
-        ok = ok and has_key
-        if be:
-            print(f"[*] resolved backend: {be}")
-        if be == "lovart":
-            script = None
-            for line in txt.splitlines():
-                ls = line.strip()
-                if ls.startswith("lovart_script:"):
-                    script = ls.split(":", 1)[1].split("#")[0].strip().strip('"').strip("'")
-                    break
-            fallbacks = [
-                script,
-                str(pathlib.Path.home() / ".agents/skills/lovart-skill/skills/lovart-skill/agent_skill.py"),
-                str(pathlib.Path.home() / "AgentSkills/design/lovart-skill/skills/lovart-skill/agent_skill.py"),
-            ]
-            found = next((p for p in fallbacks if p and pathlib.Path(p).expanduser().exists()), None)
-            print(f"[{'OK' if found else '!!'}] lovart script: {found or '缺失 agent_skill.py'}")
-            ok = ok and bool(found)
-    else:
+    cfg = load_raw_config()
+    if not cfg:
         print(f"[!!] config 不存在: {CONFIG_PATH}  → 跑 init")
         ok = False
+    else:
+        if has_lovart_keys(cfg):
+            print(f"[OK] config: {CONFIG_PATH} (Lovart AK/SK 已填, 已隐藏)")
+        elif cfg.get("api_key") and not cfg.get("access_key"):
+            print(f"[!!] config: {CONFIG_PATH} 还是旧的 OpenAI api_key,请重新跑 init 改填 Lovart 图像 API key")
+            ok = False
+        else:
+            print(f"[!!] config: {CONFIG_PATH} (缺 Lovart AK/SK → 跑 init)")
+            ok = False
+        print("[*] resolved backend: lovart")
+        found = find_lovart_script(cfg.get("lovart_script", ""))
+        print(f"[{'OK' if found else '!!'}] lovart script: {found or '缺失 agent_skill.py'}")
+        ok = ok and bool(found)
+
     chars = SKILL_DIR / "characters"
     food = SKILL_DIR / "food-mascots"
     char_dirs = [d for d in chars.iterdir() if d.is_dir()] if chars.exists() else []
@@ -85,10 +109,12 @@ def cmd_doctor():
     all_dirs = char_dirs + food_dirs
     n = len(all_dirs)
     print(f"[{'OK' if n > 0 else '!!'}] 角色库: {n} 个角色(手绘线稿 {len(char_dirs)} + 谐音梗 meme {len(food_dirs)})")
-    # 施工5:扫每个角色锚点图缺失(开源后别人少了图能一眼看到)
     if all_dirs:
-        missing = [d.name for d in sorted(all_dirs, key=lambda d: d.name)
-                   if not ((d / "refs").exists() and list((d / "refs").glob("*.png")))]
+        missing = [
+            d.name
+            for d in sorted(all_dirs, key=lambda d: d.name)
+            if not ((d / "refs").exists() and list((d / "refs").glob("*.png")))
+        ]
         if missing:
             print(f"[!!] 锚点图缺失 ({len(missing)}): {', '.join(missing)}")
             ok = False

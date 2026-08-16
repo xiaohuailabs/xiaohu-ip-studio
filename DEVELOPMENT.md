@@ -25,7 +25,8 @@ Agent 通过符号链接读这份代码，改完立刻生效，不用再 copy：
 huyou-ip-studio/
 ├── SKILL.md                 # Agent 入口（必须留在仓库根）
 ├── src/huyou_ip_studio/     # Python 实现
-│   ├── generate.py          # 生图
+│   ├── config.py            # Lovart 配置(密钥不入库)
+│   ├── generate.py          # 生图(只走 Lovart)
 │   └── illo.py              # init / doctor
 ├── scripts/                 # 兼容旧命令的薄入口
 │   ├── generate.py

@@ -260,17 +260,17 @@ Codex / 小龙虾（OpenClaw）/ Hermes
 
 填一次你自己的图像 API key
 
-工具 **不内置任何密钥** ，你填自己的。它支持任何 OpenAI 兼容的图像端点，默认用 **GPT-image-2** （中文字符渲染 ~99% 准，能自己规划版面）。两条命令搞定：
+工具 **不内置任何密钥** ，你填自己的 Lovart 图像 API key（Access Key / Secret Key）。只走本机 Lovart，不直连 OpenAI。两条命令搞定：
 
 bash · 配置两步
 
 cd ~/.claude/skills/xiaohu-ip-studio  
 python3 scripts/illo.py init  
-\# 引导你填 base\_url / model / key，  
-\# 写进 ~/.config（权限 600，不进仓库）  
+\# 引导你填 Lovart Access Key / Secret Key，  
+\# 写进 ~/.config（权限 600，不进仓库，不回显）  
 python3 scripts/illo.py doctor  
-\# 自检：key、依赖、角色库齐没齐，  
-\# 一眼看出哪没配好
+\# 自检：key、Lovart 脚本、角色库齐没齐，  
+\# 一眼看出哪没配好（不打印密钥）
 
 ◆没有 API、不想花钱也能玩
 

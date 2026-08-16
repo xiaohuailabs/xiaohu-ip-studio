@@ -15,15 +15,15 @@ fi
 echo "✓ python3: $(python3 --version 2>&1)"
 echo
 
-# 2. 引导填图像 API key(不内置任何密钥,填你自己的)
-echo "▶ 第一步:配置图像 API key"
+# 2. 引导填 Lovart 图像 API key(不内置任何密钥,输入不回显)
+echo "▶ 第一步:配置图像 API key(Lovart Access Key / Secret Key)"
 python3 scripts/illo.py init
 echo
 
-# 3. 自检:key / 依赖 / 角色库 / 锚点
+# 3. 自检:key / Lovart 脚本 / 角色库 / 锚点
 echo "▶ 第二步:自检"
 python3 scripts/illo.py doctor
 echo
 
 echo "✓ 装好了。跟你的 agent 说一句「给这篇文章配图,用替替」就能开始。"
-echo "  没 API 也能玩:让它只出提示词、不生图,你贴到 ChatGPT / Gemini 网页版手动生。"
+echo "  没 API 也能玩:让它只出提示词、不生图。"
