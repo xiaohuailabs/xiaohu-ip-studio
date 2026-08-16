@@ -26,8 +26,9 @@ huyou-ip-studio/
 ├── SKILL.md                 # Agent 入口（必须留在仓库根）
 ├── src/huyou_ip_studio/     # Python 实现
 │   ├── config.py            # Lovart 配置(密钥不入库)
-│   ├── generate.py          # 生图(只走 Lovart)
-│   └── illo.py              # init / doctor
+│   ├── generate.py          # 生图(走仓库内 Lovart 客户端)
+│   ├── illo.py              # init / doctor
+│   └── lovart/              # vendored Lovart 依赖(agent_skill.py)
 ├── scripts/                 # 兼容旧命令的薄入口
 │   ├── generate.py
 │   └── illo.py

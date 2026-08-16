@@ -45,3 +45,4 @@ def test_example_render_does_not_require_openai_fields():
     assert "api_key" not in text
     assert "api.openai.com" not in text
     assert "openai-sync" not in text
+    assert "lovart_script" not in text

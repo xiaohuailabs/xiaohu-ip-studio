@@ -1,12 +1,11 @@
 # xiaohu-ip-studio 生图配置示例
 # 用法:复制为 ~/.config/xiaohu-ip-studio/config.yaml,或跑 `python3 scripts/illo.py init`
-# 只走本机 Lovart。不要把真实密钥写进仓库。
+# 客户端在仓库 src/huyou_ip_studio/lovart/。不要把真实密钥写进仓库。
 
 backend: "lovart"
 lovart_base_url: "https://lgw.lovart.ai"
 access_key: "<你的 Lovart Access Key>"
 secret_key: "<你的 Lovart Secret Key>"
-lovart_script: ""   # 可留空,会按本机常见路径自动找 agent_skill.py
-model: "generate_image_gpt_image_2_high"   # Lovart IMAGE 工具名,不直连 OpenAI
+model: "generate_image_gpt_image_2_high"   # 仓库内 Lovart IMAGE 工具名,不直连 OpenAI
 image_size: "1024"
 timeout_s: 240

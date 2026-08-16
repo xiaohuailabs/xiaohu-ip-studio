@@ -15,12 +15,6 @@ DEFAULT_MODEL = "generate_image_gpt_image_2_high"
 DEFAULT_TIMEOUT_S = 240
 DEFAULT_IMAGE_SIZE = "1024"
 
-LOVART_SCRIPT_CANDIDATES = (
-    pathlib.Path.home() / ".agents/skills/lovart-skill/skills/lovart-skill/agent_skill.py",
-    pathlib.Path.home() / ".claude/skills/lovart-skill/skills/lovart-skill/agent_skill.py",
-    pathlib.Path.home() / "AgentSkills/design/lovart-skill/skills/lovart-skill/agent_skill.py",
-)
-
 
 def parse_simple_yaml(text: str) -> dict:
     """Flat `key: value` yaml. Ignores comments and blank lines."""
@@ -51,14 +45,6 @@ def has_lovart_keys(cfg: dict) -> bool:
     return not _is_placeholder(cfg.get("access_key", "")) and not _is_placeholder(
         cfg.get("secret_key", "")
     )
-
-
-def find_lovart_script(explicit: str = "") -> pathlib.Path | None:
-    candidates = []
-    if explicit:
-        candidates.append(pathlib.Path(explicit).expanduser())
-    candidates.extend(LOVART_SCRIPT_CANDIDATES)
-    return next((p for p in candidates if p.exists()), None)
 
 
 def load_raw_config() -> dict:
@@ -92,15 +78,13 @@ def _quote(value: str) -> str:
 
 def render_config_yaml(cfg: dict) -> str:
     """Serialize config. Caller is responsible for not logging the result."""
-    script = cfg.get("lovart_script") or ""
     return (
-        "# xiaohu-ip-studio 生图配置 —— 后端: Lovart Agent OpenAPI\n"
+        "# xiaohu-ip-studio 生图配置 —— 后端: 仓库内 Lovart 客户端\n"
         "# 由 scripts/illo.py init 写入。密钥只存本地(mode 600),永不入库、不打印。\n"
         'backend: "lovart"\n'
         f'lovart_base_url: "{_quote(cfg.get("lovart_base_url") or DEFAULT_LOVART_BASE)}"\n'
         f'access_key: "{_quote(cfg.get("access_key") or "")}"\n'
         f'secret_key: "{_quote(cfg.get("secret_key") or "")}"\n'
-        f'lovart_script: "{_quote(script)}"\n'
         f'model: "{_quote(cfg.get("model") or DEFAULT_MODEL)}"\n'
         f'image_size: "{_quote(cfg.get("image_size") or DEFAULT_IMAGE_SIZE)}"\n'
         f'timeout_s: {int(cfg.get("timeout_s") or DEFAULT_TIMEOUT_S)}\n'

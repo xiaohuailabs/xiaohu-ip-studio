@@ -107,7 +107,7 @@ Or one-shot `bash install.sh`. Codex / other agents: just drop the whole `xiaohu
 
 ## Configure image generation (once)
 
-The tool **bundles no key — you bring your own Lovart Access Key / Secret Key**. Image generation goes through local Lovart only; it does not call OpenAI. `init` never echoes secrets. See [references/backends.md](references/backends.md).
+The tool **bundles no key — you bring your own Lovart Access Key / Secret Key**. The Lovart client is vendored in this repo (`src/huyou_ip_studio/lovart/`); it does not call OpenAI or a machine-local skill install. `init` never echoes secrets. See [references/backends.md](references/backends.md).
 
 No API, or don't want to pay? Run it in prompt-only mode: it lists the full prompt for every image so you can paste them into a web UI and generate by hand.
 

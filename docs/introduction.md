@@ -260,7 +260,7 @@ Codex / 小龙虾（OpenClaw）/ Hermes
 
 填一次你自己的图像 API key
 
-工具 **不内置任何密钥** ，你填自己的 Lovart 图像 API key（Access Key / Secret Key）。只走本机 Lovart，不直连 OpenAI。两条命令搞定：
+工具 **不内置任何密钥** ，你填自己的 Lovart 图像 API key（Access Key / Secret Key）。客户端在仓库里，不直连 OpenAI，也不依赖本机 skill 目录。两条命令搞定：
 
 bash · 配置两步
 

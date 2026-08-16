@@ -136,7 +136,7 @@ python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库齐没�
 
 ## 配置生图(一次)
 
-工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。只走本机 Lovart,不直连 OpenAI。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
+工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。客户端在仓库 `src/huyou_ip_studio/lovart/`,不直连 OpenAI,也不调用本机 skill 目录。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
 
 没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到网页版手动生。
 

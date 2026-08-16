@@ -1,6 +1,6 @@
 # 生图后端
 
-本技能只走**本机 Lovart Agent OpenAPI**——不直连 OpenAI,不读 OpenAI `api_key`。**不内置任何密钥,你填自己的 Lovart Access Key / Secret Key。**
+本技能只走**仓库内 vendored 的 Lovart 客户端**(`src/huyou_ip_studio/lovart/`)——不直连 OpenAI,不调用本机 `~/.claude/skills/lovart-skill`。**不内置任何密钥,你填自己的 Lovart Access Key / Secret Key。**
 
 ## 一次性配置
 
@@ -16,7 +16,6 @@ python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库是否�
 | `backend` | 固定 `lovart` |
 | `lovart_base_url` | 默认 `https://lgw.lovart.ai` |
 | `access_key` / `secret_key` | 你的 Lovart Access Key / Secret Key |
-| `lovart_script` | `agent_skill.py` 路径;可留空,按本机常见技能目录自动找 |
 | `model` | Lovart IMAGE 工具名,默认 `generate_image_gpt_image_2_high` |
 
 ## 调用
@@ -41,7 +40,7 @@ aspect_ratio: "4:3"
 
 ## 说明
 
-- 生图只调用本机已安装的 `lovart-skill`(`agent_skill.py`)。
+- 生图只 import 仓库内的 `huyou_ip_studio.lovart.AgentSkill`。客户端源码在 `src/huyou_ip_studio/lovart/agent_skill.py`。
 - `--reference` 支持多张,先 upload 再作为 attachment 锁角色。
 - 每张图新开 thread,避免上一张构图串戏。
 - 失败最多重试 2 次。

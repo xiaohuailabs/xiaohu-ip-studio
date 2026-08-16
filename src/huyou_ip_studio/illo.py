@@ -11,7 +11,6 @@ from huyou_ip_studio.config import (
     CONFIG_PATH,
     DEFAULT_LOVART_BASE,
     DEFAULT_MODEL,
-    find_lovart_script,
     has_lovart_keys,
     load_raw_config,
     write_config,
@@ -38,7 +37,7 @@ def _prompt_secret(label: str, already_saved: bool) -> str:
 def cmd_init():
     print("=== xiaohu-ip-studio 配置生图 ===")
     print(f"配置将写到: {CONFIG_PATH}")
-    print("后端固定为本机 Lovart。密钥只存本地、永不入库、输入不回显。\n")
+    print("后端是仓库内的 Lovart 客户端。密钥只存本地、永不入库、输入不回显。\n")
 
     existing = load_raw_config()
     if has_lovart_keys(existing):
@@ -59,18 +58,11 @@ def cmd_init():
     default_base = existing.get("lovart_base_url") or DEFAULT_LOVART_BASE
     base = input(f"Lovart base_url [{default_base}]: ").strip() or default_base
 
-    found = find_lovart_script(existing.get("lovart_script", ""))
-    script = str(found) if found else (existing.get("lovart_script") or "")
-    if not script:
-        typed = input("lovart agent_skill.py 路径(可回车稍后自动找): ").strip()
-        script = typed
-
     write_config(
         {
             "lovart_base_url": base,
             "access_key": ak,
             "secret_key": sk,
-            "lovart_script": script,
             "model": model,
             "image_size": existing.get("image_size") or "1024",
             "timeout_s": existing.get("timeout_s") or "240",
@@ -97,10 +89,14 @@ def cmd_doctor():
         else:
             print(f"[!!] config: {CONFIG_PATH} (缺 Lovart AK/SK → 跑 init)")
             ok = False
-        print("[*] resolved backend: lovart")
-        found = find_lovart_script(cfg.get("lovart_script", ""))
-        print(f"[{'OK' if found else '!!'}] lovart script: {found or '缺失 agent_skill.py'}")
-        ok = ok and bool(found)
+        print("[*] resolved backend: lovart (in-tree)")
+        try:
+            from huyou_ip_studio.lovart import AgentSkill  # noqa: F401
+
+            print("[OK] lovart 依赖: 仓库内 src/huyou_ip_studio/lovart/")
+        except Exception as e:
+            print(f"[!!] lovart 依赖导入失败: {e}")
+            ok = False
 
     chars = SKILL_DIR / "characters"
     food = SKILL_DIR / "food-mascots"

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """xiaohu-ip-studio 生图脚本
 
-只走本机 Lovart Agent OpenAPI(AK/SK)。不直连 OpenAI,不读 openai api_key。
+只走仓库内 vendored 的 Lovart 客户端(AK/SK)。不直连 OpenAI,不调用本机 skill 目录。
 配置由 `python3 scripts/illo.py init` 写入 ~/.config/xiaohu-ip-studio/config.yaml。
 
   文生图:       python3 generate.py --prompt-file p.md --out out.png
@@ -11,13 +11,13 @@
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import pathlib
 import sys
 import time
 
-from huyou_ip_studio.config import DEFAULT_MODEL, find_lovart_script, load_config
+from huyou_ip_studio.config import DEFAULT_MODEL, load_config
+from huyou_ip_studio.lovart import AgentSkill
 
 
 def eprint(*a):
@@ -82,25 +82,9 @@ def sniff_ext(data: bytes) -> str:
     return ""
 
 
-def _load_lovart_mod(script_path: str):
-    p = find_lovart_script(script_path)
-    if p is None:
-        eprint("[错误] 找不到 lovart agent_skill.py,先确认本机装了 lovart-skill,或在 init 里填 lovart_script")
-        sys.exit(2)
-    spec = importlib.util.spec_from_file_location("lovart_agent_skill", p)
-    if spec is None or spec.loader is None:
-        eprint(f"[错误] 无法加载 {p}")
-        sys.exit(2)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod, p
-
-
 def run_lovart(cfg, body, aspect, refs, out, timeout):
-    """Upload refs → Lovart chat(include_tools=model) → download first image."""
-    mod, script = _load_lovart_mod(cfg.get("lovart_script", ""))
-    eprint(f"[lovart] script={script}")
-    skill = mod.AgentSkill(
+    """Upload refs → in-tree Lovart chat(include_tools=model) → download first image."""
+    skill = AgentSkill(
         base_url=cfg.get("lovart_base_url", "https://lgw.lovart.ai"),
         access_key=cfg["access_key"],
         secret_key=cfg["secret_key"],
