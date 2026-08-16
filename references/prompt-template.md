@@ -18,7 +18,7 @@
 
 ## 三轨 prompt 骨架(按 SKILL 1.5 分流结果选一个)
 
-挑完图类型,按轨道选骨架——情绪锚点→**轨道一**(角色隐喻);解释图→**轨道二**(图表骨架,小互当讲解员);四格漫画→**轨道三**。三轨共用上面的比例联动表 + 下面的「文字渲染铁律 / 文字层方案」。
+挑完图类型,按轨道选骨架——情绪锚点→**轨道一**(角色隐喻);解释图→**轨道二**(图表骨架,小胡柚当讲解员);四格漫画→**轨道三**。三轨共用上面的比例联动表 + 下面的「文字渲染铁律 / 文字层方案」。
 
 ⛔ **视觉契约句(三轨通用——每张 prompt 的 Constraints/STYLE 段必须粘这句,这是全篇风格一致的根)**:
 > `Clean white or light solid studio background. Soft even studio lighting — NO dramatic cinematic light, NO depth-of-field background blur. Blind-box designer-toy finish, NOT photorealistic cinematic rendering. Warm orange-red palette.`
@@ -30,7 +30,7 @@
 
 (GPT-image-2 照样会画三只手 / 道具糊胸口,这段纯收益;末句"道具/箭头/标注跟角色同一种线"治"角色利落但道具潦草=废图")
 
-### 轨道一:情绪锚点图(小互演情绪,角色隐喻)
+### 轨道一:情绪锚点图(小胡柚演情绪,角色隐喻)
 
 ```text
 Generate one standalone {ASPECT} {ORIENTATION} Chinese article illustration.
@@ -40,15 +40,15 @@ Generate one standalone {ASPECT} {ORIENTATION} Chinese article illustration.
 皮肤B 黑白: hand-drawn sketch, thin wobbly black ink lines, pure white background, lots of white space, sparse red accents, napkin doodle, NOT 3D NOT vector.
 皮肤C 扁平: flat minimalist vector, bold clean outlines, solid color blocks, modern, white bg.
 皮肤H 极简: ultra-minimal few-stroke line-dog drawing, fewest possible wobbly mono-ink lines, huge white space, ONE signature accent color only, no shading no texture no bg, cute sticker vibe. 结构/标注照画全,极简只减质感不减信息.
-皮肤I Notion小蓝人: clean simple Notion blue-people, monochrome blue ink + flat soft-blue fills, off-white bg, friendly flat, huge white space, only the signature stays non-blue (小互红眼镜). SaaS 讲解感.
+皮肤I Notion小蓝人: clean simple Notion blue-people, monochrome blue ink + flat soft-blue fills, off-white bg, friendly flat, huge white space, only the signature stays non-blue (小胡柚红眼镜). SaaS 讲解感.
 皮肤J Notion文学线稿: loose literary pen-and-ink (Roman Muradov 风), expressive black ink + light cross-hatch on cream paper, bookish whimsical, 比皮肤B更松更艺术不是简笔.
 皮肤K Notion暖色编辑: warm muted editorial, friendly ink line on cream, desaturated terracotta/sage/dusty-blue/ochre flat fills + riso grain + off-register, mid-century. ⚠️跟皮肤D近,二选一.
 
-[IP — 小互 Xiaohu,跨皮肤一致]
-Recurring IP character 小互 (Xiaohu): a chibi office-worker kid, black bob with straight blunt bangs (NO buns, NO side-buns), thin round RED-framed glasses, orange-red knit sweater + denim overalls, a small yellow VERTICAL "小互" badge on a black neck lanyard (portrait, NOT a horizontal tag). 小互 performs the core conceptual action.
-{FOX — 按需,见 characters/xiaohu/character.md 出场规则。需要狐狸时加: "a tiny lazy droopy-eyed fennec fox nearby, ≤10% of frame, NOT competing with 小互"。不需要则整句不写}
-⛔ ACT THE SITUATION, not the face: place 小互 INSIDE a real-life situation that produces this emotion — half-buried / tangled / pulled at / cornered / swamped by the relevant objects — so the feeling comes from the SITUATION. 小互 is SMALL and embedded in the scene doing a physical action in it, NOT posing center-stage with a big face. Expression for THIS image: only a light natural reaction ({本张情绪}), NOT a dramatic grimace. (见 metaphor-method「演处境 > 演表情」)
-⛔ ALL skins: pass a 齐刘海 anchor (characters/xiaohu/refs/xiaohu-ip-正面挥手.png) as --reference to LOCK the character. For 黑白/扁平 skins, write in prompt: "This is the SAME character as the reference — keep EXACTLY the bangs bob hair, red round glasses, vertical yellow 小互 neck-lanyard badge (portrait, not horizontal), orange sweater + denim overalls; ONLY change the rendering to [skin] style."
+[IP — 小胡柚 Xiaohuyou,跨皮肤一致]
+Recurring IP character 小胡柚 (Xiaohuyou): a MALE chibi industrial-AI / factory-AI landing expert, short black men's hair with a small front fringe (NO buns, NO long bob), thin round RED-framed glasses, orange-red knit sweater + dark-blue factory overalls, a small yellow VERTICAL "小胡柚" badge on a black neck lanyard (portrait, NOT a horizontal tag). 小胡柚 performs the core conceptual action.
+{柚宝 — 按需,见 characters/xiaohuyou/character.md 出场规则。需要搭档时加: "a tiny round pomelo-shaped sensor robot 柚宝 nearby, ≤10% of frame, NOT competing with 小胡柚"。不需要则整句不写}
+⛔ ACT THE SITUATION, not the face: place 小胡柚 INSIDE a real-life situation that produces this emotion — half-buried / tangled / pulled at / cornered / swamped by the relevant objects — so the feeling comes from the SITUATION. 小胡柚 is SMALL and embedded in the scene doing a physical action in it, NOT posing center-stage with a big face. Expression for THIS image: only a light natural reaction ({本张情绪}), NOT a dramatic grimace. (见 metaphor-method「演处境 > 演表情」)
+⛔ ALL skins: pass the identity anchor (characters/xiaohuyou/refs/xiaohuyou-锚点.png) as --reference to LOCK the character. For 黑白/扁平 skins, write in prompt: "This is the SAME character as the reference — keep EXACTLY the short male hair, red round glasses, vertical yellow 小胡柚 neck-lanyard badge (portrait, not horizontal), orange sweater + dark-blue factory overalls; ONLY change the rendering to [skin] style."
 
 Theme:
 {这张图的主题}
@@ -69,7 +69,7 @@ Chinese handwritten labels:
 {标注1} / {标注2} / {标注3}   (最多 5-8 处,每处 2-8 字)
 
 Color use:
-Warm palette, orange-red dominant (小互's sweater). Signature: RED round glasses + yellow VERTICAL "小互" neck-lanyard badge (portrait). Mood color: cool gray-blue for anxiety/down, golden glow for triumph, red accents for tension.
+Warm palette, orange-red dominant (小胡柚's sweater). Signature: RED round glasses + yellow VERTICAL "小胡柚" neck-lanyard badge (portrait). Mood color: cool gray-blue for anxiety/down, golden glow for triumph, red accents for tension.
 
 Constraints:
 One image explains only one core structure. Main subject ~40%-60% of canvas, keep ≥35% blank space. At most 5-8 short Chinese labels. No title in top-left corner. Do not write the structure type on the image. Not a formal diagram / slide / dense explainer. Invent a fresh metaphor for THIS article, do not copy prior examples unless explicitly asked. Clear but not instructional, interesting but not childish, strange but clean.
@@ -77,12 +77,12 @@ One image explains only one core structure. Main subject ~40%-60% of canvas, kee
 
 ### 轨道二:解释图(流程/信息/对比/阶梯/关系)
 
-借鉴宝玉技能的结构化字段。角色**嵌入结构当行动者**(爬台阶 / 卡断点 / 操作机器 / 拉线汇聚,⛔不站旁边指点;传长相锚**不**传演技锚)。**2026-06-19 重订**:角色**小而有戏 ~15-18%**(不是 25-35%)、与图表框**同墨同线扁平**(禁铅笔阴影 / 写实 / 3D)、招牌色保留但 **muted 不堆角色身上**——抢不抢戏的开关是同墨不是大小。小互等复杂彩色角色要额外硬写 "VERY SMALL ~15%" + 传极简形态锚。选角双适配闸 + 锁定角色三档适配,见 explanatory-diagrams.md「IP 占比/用法」。
+借鉴宝玉技能的结构化字段。角色**嵌入结构当行动者**(爬台阶 / 卡断点 / 操作机器 / 拉线汇聚,⛔不站旁边指点;传长相锚**不**传演技锚)。**2026-06-19 重订**:角色**小而有戏 ~15-18%**(不是 25-35%)、与图表框**同墨同线扁平**(禁铅笔阴影 / 写实 / 3D)、招牌色保留但 **muted 不堆角色身上**——抢不抢戏的开关是同墨不是大小。小胡柚等复杂彩色角色要额外硬写 "VERY SMALL ~15%" + 传极简形态锚。选角双适配闸 + 锁定角色三档适配,见 explanatory-diagrams.md「IP 占比/用法」。
 
 ```text
 Generate one standalone {ASPECT} {ORIENTATION} Chinese article {INFOGRAPHIC|FLOWCHART|COMPARISON|FRAMEWORK|TIMELINE} (clean diagram, NOT a character scene).
 
-ONE reference = {角色} identity (keep its signature features EXACTLY). {角色} is a SMALL WORKING PART of the structure — climbing the steps / stuck at the broken node / operating the machine / pulling the lines together, mid-action, doing the work the diagram explains (NOT a presenter standing aside pointing). ⛔ Draw {角色} in the SAME flat line-art as the boxes — same line weight, NO pencil shading / realism / 3D — so it reads as ONE picture with the diagram. Keep its signature color but MUTED so it does NOT outshine the orange-red flow / red accents. The structure stays the main subject (~82-85%); {角色} is embedded SMALL at ~15-18%, neutral focused expression. (小互 etc. complex colored chars render too big — write "VERY SMALL ~15%" + use 极简形态 anchor.) NO fennec fox in diagrams unless explicitly needed — the chart is the star.
+ONE reference = {角色} identity (keep its signature features EXACTLY). {角色} is a SMALL WORKING PART of the structure — climbing the steps / stuck at the broken node / operating the machine / pulling the lines together, mid-action, doing the work the diagram explains (NOT a presenter standing aside pointing). ⛔ Draw {角色} in the SAME flat line-art as the boxes — same line weight, NO pencil shading / realism / 3D — so it reads as ONE picture with the diagram. Keep its signature color but MUTED so it does NOT outshine the orange-red flow / red accents. The structure stays the main subject (~82-85%); {角色} is embedded SMALL at ~15-18%, neutral focused expression. (小胡柚 etc. complex colored chars render too big — write "VERY SMALL ~15%" + use 极简形态 anchor.) NO 柚宝 in diagrams unless explicitly needed — the chart is the star.
 
 [STYLE_DNA — 注入本篇皮肤,见 style-dna.md]
 
@@ -109,7 +109,7 @@ ASPECT: {ASPECT}
 ```text
 Generate one standalone {ASPECT} {ORIENTATION} four-panel comic (a 2x2 grid), Chinese captions.
 
-ONE reference = 小互 identity (keep EXACTLY: bangs bob / red round glasses / orange-red sweater + overalls / yellow VERTICAL 小互 tag). The SAME 小互 across ALL 4 panels; EXPRESSION PROGRESSES with the story — do NOT copy one fixed face into every panel. {FOX — 按需: 狐狸能当反应角(如格2跟着崩溃)才放,否则不放。放时 ≤10% per panel}
+ONE reference = 小胡柚 identity (keep EXACTLY: short male hair / red round glasses / orange-red sweater + factory overalls / yellow VERTICAL 小胡柚 tag). The SAME 小胡柚 across ALL 4 panels; EXPRESSION PROGRESSES with the story — do NOT copy one fixed face into every panel. {柚宝 — 按需: 能当反应角(如格2跟着崩溃)才放,否则不放。放时 ≤10% per panel}
 
 [STYLE_DNA — 注入本篇皮肤]
 
@@ -125,7 +125,7 @@ ASPECT: {ASPECT}
 
 ## 人小物大 / 极简留白模板(演处境的极致,2026-06-15 加,4 角色实测成功)
 
-> 适用:情绪图走"尺度戏剧"(被工作埋 / 被需求逼疯 / 被人群淹)。**极简角色**直接传其锚点;**小互**传极简形态锚点 `refs/xiaohu-极简形态.png`(见 character.md 两档形态)。
+> 适用:情绪图走"尺度戏剧"(被工作埋 / 被需求逼疯 / 被人群淹)。**极简角色**直接传其锚点;**小胡柚**传极简形态锚点 `refs/xiaohuyou-极简形态.png`(见 character.md 两档形态)。
 
 ```text
 A clean minimal hand-drawn line illustration on a PURE WHITE background with LOTS of empty white space. Light black ink lines, a single warm orange-red accent. New Yorker restraint, big negative space.
@@ -141,7 +141,7 @@ Dramatic SCALE CONTRAST: an ENORMOUS {巨物: 文件山 / 红色警告墙 / 人�
 
 | 色 | 含义 |
 |---|---|
-| **橙红** | **当前步骤 / 主路径 / 小互正在做的动作**(IP 招牌色兼任"读者现在看这里"的指示色,一图只标一处当前) |
+| **橙红** | **当前步骤 / 主路径 / 小胡柚正在做的动作**(IP 招牌色兼任"读者现在看这里"的指示色,一图只标一处当前) |
 | 红 | 警示 / 风险 / 纠偏(用量最小,小标记不大面积) |
 | 青绿 | 正向 / 解决 / 可复用 |
 | 灰蓝 | 低落 / 次要路径 |
@@ -161,7 +161,7 @@ Dramatic SCALE CONTRAST: an ENORMOUS {巨物: 文件山 / 红色警告墙 / 人�
 1. **标注必须从原文抽、准确(现在唯一要严防的)**:数字 / 术语 / 部件名逐个回 source 核对(45.6% 就写 45.6%,AFM 3 Cloud 不写成 AFM Cloud)。模型字写得对,但你喂错它照样画错——见 deep-reading Q4 必现内容清单。
 2. **色值 / 色名别当标注**:prompt 里写 hex / 颜色名只是渲染指导,末尾加 `Color values and color names are rendering guidance only — do NOT display them as visible text.` 防它把 "#E8655A""橙红"画成字。
 3. **能写密集标注了,但仍"一图一核心意思"**:别因为模型能写就堆满,该几个标注就几个。万一个别字糊了:改 prompt 重生(新文件名留旧候选),⛔ 仍禁 PS / SVG / Pillow 在成图上涂改文字。
-4. **宁可无字,不要乱码**(2026-06-12 借 juju):字号太小或连续重生仍不稳的位置(四格格内小标、远景里的名牌字、微缩物件上的字),宁可去掉文字留纯图形,也不留乱码/错字上线。小互名牌同理:画面太小写不清"小互"二字时保持空白黄牌,不让它漂成乱码。
+4. **宁可无字,不要乱码**(2026-06-12 借 juju):字号太小或连续重生仍不稳的位置(四格格内小标、远景里的名牌字、微缩物件上的字),宁可去掉文字留纯图形,也不留乱码/错字上线。小胡柚名牌同理:画面太小写不清"小胡柚"二字时保持空白黄牌,不让它漂成乱码。
 5. **⛔ 代码 / 表格 / 密集专业文字 → 示意化,别写满(2026-06-15 g1 根治,是上面"~99% 准"的例外)**:上面说"~99% 准"指的是**普通短标注**;**密集代码 / 表格 / 一堆专业字段名是雷区**——实测 g1 一段真 SQL 糊出"销售泰 / GRDER / 销售飙"5 个错字。画代码 / 表格时:① **代码只写骨架**(`SELECT … FROM … WHERE …` 几个词 + `…` 省略 + 后面用潦草线条带过,⛔别写整段真代码)② **文件柜 / 表格标签 ≤3 个**或留空白牌 ③ 总字量压最低。宁可"看着像代码"也不追求每个字段名写对。详见 anti-ppt-qa「代码/表格示意化」。
 
 ## 文字层方案(⚠️ 2026-06-10 起基本废弃)

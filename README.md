@@ -1,4 +1,4 @@
-# 小互 IP Studio · 开源中文配图技能
+# 小胡柚 IP Studio · 开源中文配图技能
 
 [English](README.en.md) | [简体中文](README.md)
 
@@ -25,7 +25,7 @@
 
 **系列一 · 手绘线稿 ×15**
 
-- 职场态 ×8:小互(主角) / 团团(躺平) / 方方(KPI 古板) / 泡泡(画饼) / 电量(能量条) / 续命(咖啡) / 丁零(催命) / 贴贴(健忘)
+- 职场态 ×8:小胡柚(工业 AI 落地专家 / 主角) / 团团(躺平) / 方方(KPI 古板) / 泡泡(画饼) / 电量(能量条) / 续命(咖啡) / 丁零(催命) / 贴贴(健忘)
 - 当代情绪态 ×7:淡淡(淡人) / 破防君(玻璃心) / 疯崽(发疯) / 牛马(打工人) / 缩缩(i 人) / 木鱼(电子木鱼) / 替替(AI 焦虑)
 
 **系列二 · 谐音梗 meme ×16**(极简线条小狗风,在 `food-mascots/`)
@@ -58,7 +58,7 @@
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/tietie/refs/tietie-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>贴贴</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/titi/refs/titi-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>替替</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/tuantuan/refs/tuantuan-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>团团</sub></td>
-<td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/xiaohu/refs/xiaohu-%E7%BA%BF%E7%A8%BF.png" width="96"><br><sub>小互</sub></td>
+<td align="center" width="20%"><img src="characters/xiaohuyou/refs/xiaohuyou-线稿.png" width="96"><br><sub>小胡柚</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/xuming/refs/xuming-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>续命</sub></td>
 </tr>
 </table>
@@ -98,7 +98,7 @@
 
 三个角色,按「三轨」各配一张,直接感受配出来什么样([完整图文教程 →](docs/introduction.md)):
 
-<table><tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/14-demo-emotion-titi.png" width="260"><br><sub><b>情绪图</b> · 替替演「被 AI 替代」</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/15-demo-diagram-xiaohu.png" width="260"><br><sub><b>解释图</b> · 小互讲「上下文压缩」</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/16-demo-comic-4panel.png" width="260"><br><sub><b>四格漫画</b> · 打工人用 AI 心路</sub></td></tr></table>
+<table><tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/14-demo-emotion-titi.png" width="260"><br><sub><b>情绪图</b> · 替替演「被 AI 替代」</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/15-demo-diagram-xiaohu.png" width="260"><br><sub><b>解释图</b> · 小胡柚讲「上下文压缩」</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/16-demo-comic-4panel.png" width="260"><br><sub><b>四格漫画</b> · 打工人用 AI 心路</sub></td></tr></table>
 
 > 同一套画风、同一个世界,三种形态——这就是「三轨分流」:情绪图负责共鸣、解释图负责讲懂、四格负责讲故事。
 
@@ -108,24 +108,24 @@
 
 **最省事——一句话让 AI 自己装。** 把下面这段发给你的 agent:
 
-> 帮我装一个开源配图技能:把 https://github.com/xiaohuailabs/xiaohu-ip-studio 这个仓库 clone 到你的技能目录下,进到目录运行 `python3 scripts/illo.py init` 引导我填图像 API key,再运行 `python3 scripts/illo.py doctor` 自检。装好后告诉我怎么开始配图。
+> 帮我装一个开源配图技能:把 https://github.com/lilbitty007/huyou-ip-studio 这个仓库 clone 到你的技能目录下,进到目录运行 `python3 scripts/illo.py init` 引导我填图像 API key,再运行 `python3 scripts/illo.py doctor` 自检。装好后告诉我怎么开始配图。
 
 **想自己动手:**
 
 ```bash
-git clone https://github.com/xiaohuailabs/xiaohu-ip-studio ~/.claude/skills/xiaohu-ip-studio
+git clone https://github.com/lilbitty007/huyou-ip-studio ~/.claude/skills/xiaohu-ip-studio
 cd ~/.claude/skills/xiaohu-ip-studio
-python3 scripts/illo.py init     # 填你自己的图像 API key
-python3 scripts/illo.py doctor   # 自检:key / 依赖 / 角色库齐没齐
+python3 scripts/illo.py init     # 引导填图像 API key(Lovart AK/SK,不回显)
+python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库齐没齐
 ```
 
 或一键 `bash install.sh`。Codex / 小龙虾 / Hermes 用户把整个 `xiaohu-ip-studio` 文件夹丢进各家技能目录即可。
 
 ## 配置生图(一次)
 
-工具**不内置任何密钥,填你自己的**。支持任何 OpenAI 兼容的图像端点,默认用 GPT-image-2(中文字符渲染 ~99% 准)。详见 [references/backends.md](references/backends.md)。
+工具**不内置任何密钥,填你自己的 Lovart 图像 API key**(Access Key + Secret Key)。客户端在本 skill 的 `scripts/lovart/`,不直连 OpenAI,也不依赖本机另装 skill。`init` 输入不回显,已填的 key 不会打印。详见 [references/backends.md](references/backends.md)。
 
-没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到 ChatGPT / Gemini 网页版手动生。
+没 API、不想花钱也能玩:让它只出提示词不生图,把每张图的完整提示词逐张列清单给你,你贴到网页版手动生。
 
 ## 用
 
@@ -135,7 +135,7 @@ python3 scripts/illo.py doctor   # 自检:key / 依赖 / 角色库齐没齐
 
 ```bash
 python3 scripts/generate.py --prompt-file p.md \
-  --reference characters/titi/refs/titi-锚点.png --out out.png
+  --reference characters/xiaohuyou/refs/xiaohuyou-锚点.png --out out.png
 ```
 
 `--reference` 传角色锚点图锁住形象,保证同一个角色每次画出来是同一张脸。

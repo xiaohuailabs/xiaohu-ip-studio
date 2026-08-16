@@ -5,8 +5,8 @@
 ## 双图法(生表情标准做法)
 
 每张生图传**两张** `--reference`:
-1. **长相锚点**:`characters/xiaohu/refs/xiaohu-ip-正面挥手.png`(锁齐刘海/红框眼镜/橙红毛衣背带裤/名牌/狐狸)
-2. **演技锚点**:`characters/xiaohu/refs/演技锚点/` 按本张情绪挑一张(抄表情那股"演"的劲儿)
+1. **长相锚点**:`characters/xiaohuyou/refs/xiaohuyou-锚点.png`(也可 `xiaohuyou-ip-正面挥手.png`;锁男性短发/红框眼镜/橙红毛衣工装背带/名牌)
+2. **演技锚点**:`characters/xiaohuyou/refs/演技锚点/` 按本张情绪挑一张(抄表情那股"演"的劲儿)
 
 prompt 写法:
 ```
@@ -16,7 +16,7 @@ TWO references: FIRST = character identity (keep exactly), SECOND = expression e
 
 ## 情绪 → 演技锚点对照表
 
-| 情绪 | 演技锚点(characters/xiaohu/refs/演技锚点/) | 摸鱼记原页 |
+| 情绪 | 演技锚点(characters/xiaohuyou/refs/演技锚点/) | 摸鱼记原页 |
 |---|---|---|
 | 心虚/嘴硬/被抓包 | 心虚-嘴硬.png | 第84页危机公关 |
 | 累/焦虑/丧 | 累-焦虑.png | 第27页叹气表演 |
@@ -26,7 +26,7 @@ TWO references: FIRST = character identity (keep exactly), SECOND = expression e
 | 严肃/憋/认真 | 严肃-憋.png | 第22页眉头紧锁 |
 | 偷乐/狡黠 | 偷乐-狡黠.png | 第12页假装系统更新 |
 
-找不到精确匹配 → 去 `<你的角色参考图库>/`(你自建的全库)按文件名情绪挑,cp 进 `characters/xiaohu/refs/演技锚点/` 补充。
+找不到精确匹配 → 去 `<你的角色参考图库>/`(你自建的全库)按文件名情绪挑,cp 进 `characters/xiaohuyou/refs/演技锚点/` 补充。
 
 ## 皮肤与表情
 

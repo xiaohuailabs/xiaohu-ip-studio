@@ -1,21 +1,22 @@
 # 生图后端
 
-本技能自带 `scripts/generate.py`,走**任何 OpenAI 兼容的图像生成端点**——**不内置任何密钥,你填自己的**。
+本技能只走**skill 内的 Lovart 客户端**(`scripts/lovart/`)——不直连 OpenAI,不调用本机另装的 `lovart-skill`。**不内置任何密钥,你填自己的 Lovart Access Key / Secret Key。**
 
 ## 一次性配置
 
 ```bash
-python3 scripts/illo.py init     # 引导填 base_url / model / key
-python3 scripts/illo.py doctor   # 自检:key / 角色库 / 脚本是否就绪
+python3 scripts/illo.py init     # 引导填图像 API key(Lovart AK/SK,输入不回显)
+python3 scripts/illo.py doctor   # 自检:key / Lovart 脚本 / 角色库是否就绪
 ```
 
-配置写到 `~/.config/xiaohu-ip-studio/config.yaml`(mode 600,只存本地):
+配置写到 `~/.config/xiaohu-ip-studio/config.yaml`(mode 600,只存本地,永不入库)。`init` 和 `doctor` **不会打印密钥**。已有配置再跑 `init`,回车即可保留原值。
 
 | 字段 | 说明 |
 |---|---|
-| `base_url` | 图像 API 端点。OpenAI 官方 `https://api.openai.com/v1`,或任何兼容网关 |
-| `model` | 图像模型名(默认 `gpt-image-2`——本技能的文字铁律按它的中文 ~99% 准确率写;也可填任何兼容模型,但换更弱的模型要回退 prompt-template 的「文字层方案」兜底) |
-| `api_key` | 你自己的 key,永不上传 |
+| `backend` | 固定 `lovart` |
+| `lovart_base_url` | 默认 `https://lgw.lovart.ai` |
+| `access_key` / `secret_key` | 你的 Lovart Access Key / Secret Key |
+| `model` | Lovart IMAGE 工具名,默认 `generate_image_gpt_image_2_high` |
 
 ## 调用
 
@@ -23,7 +24,7 @@ python3 scripts/illo.py doctor   # 自检:key / 角色库 / 脚本是否就绪
 # 文生图
 python3 scripts/generate.py --prompt-file p.md --out out.png
 
-# 图生图(锁角色,传角色锚点图,走 /images/edits)
+# 图生图(锁角色,先 upload 锚点再当 attachment)
 python3 scripts/generate.py --prompt-file p.md \
   --reference characters/<名>/refs/<名>-锚点.png --out out.png
 ```
@@ -39,7 +40,8 @@ aspect_ratio: "4:3"
 
 ## 说明
 
-- 文生图走 `/images/generations`,图生图走 `/images/edits`(gpt-image 系列)。
-- `aspect_ratio` 自动映射到合法尺寸档:横 `1536x1024` / 竖 `1024x1536` / 方 `1024x1024`。
-- 失败最多重试 2 次,不在挂掉的 API 上死磕。
-- 单文件、纯标准库、零第三方依赖。若你的网关是 task 异步模式或字段不同,直接改 `generate.py` 适配即可(代码很短)。
+- 生图只 import 本 skill 的 `scripts/lovart.AgentSkill`。客户端源码在 `scripts/lovart/agent_skill.py`。
+- `--reference` 支持多张,先 upload 再作为 attachment 锁角色。
+- 每张图新开 thread,避免上一张构图串戏。
+- 失败最多重试 2 次。
+- 密钥永不出现在仓库、日志和 doctor 输出里。

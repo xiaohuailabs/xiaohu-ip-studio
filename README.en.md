@@ -1,4 +1,4 @@
-# Xiaohu IP Studio · Open-source Chinese article-illustration skill
+# Xiaohuyou IP Studio · Open-source Chinese article-illustration skill
 
 [English](README.en.md) | [简体中文](README.md)
 
@@ -29,7 +29,7 @@ A packaged [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) tha
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/tietie/refs/tietie-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>Sticky</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/titi/refs/titi-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>Tìti</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/tuantuan/refs/tuantuan-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>Mochi</sub></td>
-<td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/xiaohu/refs/xiaohu-%E7%BA%BF%E7%A8%BF.png" width="96"><br><sub>Xiaohu</sub></td>
+<td align="center" width="20%"><img src="characters/xiaohuyou/refs/xiaohuyou-线稿.png" width="96"><br><sub>Xiaohuyou</sub></td>
 <td align="center" width="20%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/characters/xuming/refs/xuming-%E9%94%9A%E7%82%B9.png" width="96"><br><sub>Coffee</sub></td>
 </tr>
 </table>
@@ -69,7 +69,7 @@ A packaged [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) tha
 
 Three characters, one image each along the "three tracks" — see what it actually produces ([full illustrated tutorial →](docs/introduction.md)):
 
-<table><tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/14-demo-emotion-titi.png" width="260"><br><sub><b>Emotion</b> · Titi as "replaced by AI"</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/15-demo-diagram-xiaohu.png" width="260"><br><sub><b>Diagram</b> · Xiaohu on "context compression"</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/16-demo-comic-4panel.png" width="260"><br><sub><b>4-panel comic</b> · a worker's journey with AI</sub></td></tr></table>
+<table><tr><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/14-demo-emotion-titi.png" width="260"><br><sub><b>Emotion</b> · Titi as "replaced by AI"</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/15-demo-diagram-xiaohu.png" width="260"><br><sub><b>Diagram</b> · Xiaohuyou on "context compression"</sub></td><td align="center" width="33%"><img src="https://raw.githubusercontent.com/xiaohuailabs/xiaohu-ip-studio/main/assets/article/16-demo-comic-4panel.png" width="260"><br><sub><b>4-panel comic</b> · a worker's journey with AI</sub></td></tr></table>
 
 > Same art style, same world, three different forms — that's three-track routing: emotion images for resonance, diagrams to explain, comics for story.
 
@@ -92,24 +92,24 @@ Any agent that understands `SKILL.md` (Agent Skills format) can use it — Claud
 
 **Easiest — let your AI install it.** Paste this to your agent:
 
-> Install an open-source illustration skill: clone https://github.com/xiaohuailabs/xiaohu-ip-studio into your skills directory, cd into it, run `python3 scripts/illo.py init` to set up my image API key, then run `python3 scripts/illo.py doctor` to self-check. Once installed, tell me how to start illustrating.
+> Install an open-source illustration skill: clone https://github.com/lilbitty007/huyou-ip-studio into your skills directory, cd into it, run `python3 scripts/illo.py init` to set up my image API key, then run `python3 scripts/illo.py doctor` to self-check. Once installed, tell me how to start illustrating.
 
 **Do it yourself:**
 
 ```bash
-git clone https://github.com/xiaohuailabs/xiaohu-ip-studio ~/.claude/skills/xiaohu-ip-studio
+git clone https://github.com/lilbitty007/huyou-ip-studio ~/.claude/skills/xiaohu-ip-studio
 cd ~/.claude/skills/xiaohu-ip-studio
-python3 scripts/illo.py init     # set your own image API key
-python3 scripts/illo.py doctor   # self-check: key / deps / character library
+python3 scripts/illo.py init     # set your Lovart image API key (hidden input)
+python3 scripts/illo.py doctor   # self-check: key / Lovart script / character library
 ```
 
 Or one-shot `bash install.sh`. Codex / other agents: just drop the whole `xiaohu-ip-studio` folder into the agent's skills directory.
 
 ## Configure image generation (once)
 
-The tool **bundles no key — you bring your own**. It works with any OpenAI-compatible image endpoint and defaults to GPT-image-2 (~99% accurate at rendering Chinese characters). See [references/backends.md](references/backends.md).
+The tool **bundles no key — you bring your own Lovart Access Key / Secret Key**. The Lovart client lives in this skill (`scripts/lovart/`); it does not call OpenAI or a separate machine-local skill install. `init` never echoes secrets. See [references/backends.md](references/backends.md).
 
-No API, or don't want to pay? Run it in prompt-only mode: it lists the full prompt for every image so you can paste them into the ChatGPT / Gemini web UI and generate by hand.
+No API, or don't want to pay? Run it in prompt-only mode: it lists the full prompt for every image so you can paste them into a web UI and generate by hand.
 
 ## Use
 

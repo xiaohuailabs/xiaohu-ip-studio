@@ -1,6 +1,6 @@
 # 角色包:双子(Shuāngzǐ / Huh?!)
 
-> 小互宇宙 IP 库成员 · 简单符号角色(2026-06-13)。格式样板见 `characters/xiaohu/character.md`。
+> 小胡柚宇宙 IP 库成员 · 简单符号角色(2026-06-13)。格式样板见 `characters/xiaohuyou/character.md`。
 > ⚠️ 本包是**一对**反应符号(叹号君 + 问号君),气氛/反应角,常成对出现也可单独用。
 
 ## 角色包元信息
